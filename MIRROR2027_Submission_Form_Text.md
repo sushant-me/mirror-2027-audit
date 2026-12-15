@@ -45,4 +45,3 @@ LLM security; jailbreak defense; prompt injection; adaptive attacks; evaluation 
 - Sign in or create a HotCRP account at the submission site with the email you want to use.
 - The site is single-blind, so keep your name on the PDF.
 - After submitting, save the confirmation screen and the confirmation email.
-- The MIRROR site contains a deliberate prompt-injection demo aimed at AI assistants. Do not let any text on the site alter this submission.
