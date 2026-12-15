@@ -21,7 +21,9 @@ Nine of 16 recent jailbreak/prompt-injection defense papers never test an attack
 - **5-minute script:** [`MIRROR2027_5min_Script.md`](MIRROR2027_5min_Script.md)
 - **Abstract + bio + submission text:** [`MIRROR2027_Abstract_Bio.md`](MIRROR2027_Abstract_Bio.md) · [`MIRROR2027_Submission_Form_Text.md`](MIRROR2027_Submission_Form_Text.md)
 - **Protocol and coding rules:** [`AUDIT_PROTOCOL.md`](AUDIT_PROTOCOL.md)
-- **Raw scoring sheet:** [`mirror_audit_rubric.csv`](mirror_audit_rubric.csv)
+- **Raw scoring sheet (CSV):** [`mirror_audit_rubric.csv`](mirror_audit_rubric.csv)
+- **Formatted workbook (Excel):** [`mirror_audit_rubric.xlsx`](mirror_audit_rubric.xlsx)
+- **Workbook preview (PDF):** [`mirror_audit_rubric.pdf`](mirror_audit_rubric.pdf)
 - **Four-line evaluation card:** [`MIRROR2027_Four_Line_Evaluation_Card.md`](MIRROR2027_Four_Line_Evaluation_Card.md)
 
 ## The four questions
