@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this audit, please cite it."
+type: dataset
+title: "Claims Without Evidence: How Recent Jailbreak-Defense Papers Actually Evaluate Robustness"
+authors:
+  - family-names: Poudel
+    given-names: Sushant
+    affiliation: "Independent AI-Security Researcher, Nepal"
+year: 2026
+version: "1.0"
+url: "https://github.com/sushant-me/mirror-2027-audit"
+keywords:
+  - LLM security
+  - jailbreak defense
+  - prompt injection
+  - adaptive attacks
+  - evaluation rigor
+  - reproducibility
+  - meta-science
+license: "CC-BY-4.0"

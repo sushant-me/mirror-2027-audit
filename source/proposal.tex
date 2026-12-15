@@ -1,0 +1,146 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{pifont}
+\usepackage{microtype}
+\usepackage{titlesec}
+
+\definecolor{navy}{HTML}{0B1F33}
+\definecolor{ink}{HTML}{14213D}
+\definecolor{crimson}{HTML}{B5122F}
+\definecolor{gold}{HTML}{D99A2B}
+\definecolor{light}{HTML}{F4F6F8}
+\definecolor{lightred}{HTML}{FCE8EC}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=crimson,
+  urlcolor=crimson,
+  citecolor=crimson,
+  pdftitle={Claims Without Evidence: How Recent Jailbreak-Defense Papers Actually Evaluate Robustness},
+  pdfauthor={Sushant Poudel},
+  pdfsubject={MIRROR 2027 lightning talk proposal}
+}
+
+\titleformat{\section}{\color{crimson}\normalfont\footnotesize\bfseries\scshape}{\thesection}{0.45em}{}
+\titlespacing*{\section}{0pt}{0.9ex plus 0.2ex}{0.25ex}
+
+\setlength{\fboxsep}{4pt}
+\setlength{\fboxrule}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.26em}
+\renewcommand{\arraystretch}{1.10}
+
+\newcommand{\stat}[2]{%
+  \begin{minipage}[t]{0.305\linewidth}\centering
+    \textcolor{white}{\fontsize{21}{23}\selectfont\bfseries #1}\\[-0.2em]
+    \textcolor{white}{\footnotesize #2}
+  \end{minipage}}
+
+\newcommand{\examplebox}[4]{%
+  \noindent\fcolorbox{red!18}{red!4}{%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+    {\footnotesize\bfseries #1}\par\vspace{0.15em}
+    {\footnotesize #2}\par\vspace{0.15em}
+    {\footnotesize\textit{#3}}\par\vspace{0.12em}
+    {\scriptsize #4}
+  \end{minipage}}\par\vspace{0.3em}}
+
+\begin{document}
+\makeatletter
+\twocolumn[{%
+\begin{@twocolumnfalse}
+\title{\vspace{-1.4em}\textcolor{crimson}{\normalsize\bfseries MIRROR 2027 \textperiodcentered\ LIGHTNING TALK PROPOSAL}\\[0.5em] Claims Without Evidence:\\[0.05em] How Recent Jailbreak-Defense Papers Actually Evaluate Robustness}
+\author{\IEEEauthorblockN{Sushant Poudel}\IEEEauthorblockA{Independent AI-Security Researcher \textperiodcentered\ Bhaktapur, Nepal \textperiodcentered\ Audit date: 15 Dec 2026\\ \href{mailto:sushant.poudel2028@gmail.com}{sushant.poudel2028@gmail.com} \textperiodcentered\ \href{https://sushantpoudel2028.com.np}{sushantpoudel2028.com.np}}}
+\maketitle
+\vspace{-1.4em}
+\begin{abstract}
+Most recent ``robust'' LLM defenses have never met an attacker who knows how they work. We audited 16 papers from 2025--2026---six from top-tier venues and ten other recent papers---against four questions: defense-aware adaptive testing, runnable artifacts, worst-case reporting, and benchmark-contamination checks. Nine of 16 (56.25\%) never test an attacker designed to bypass the proposed defense; nine (56.25\%) do not surface a worst-case or failure-focused result; ten (62.5\%) provide no runnable code; only one (6.25\%) checks target-model contamination. Half of the six top-tier papers fail each of the first three bars. Two cases show the pattern: a 2026 preprint claims 0.4\% attack success under ``adaptive'' injection without an attack tailored to its own defense or runnable code; an ACL 2026 Findings paper reports 95\% average defense while calling a white-box adaptive adversary an open challenge. We release the scoring sheet and propose a four-line evaluation card for LLM-security claims.
+\end{abstract}
+\vspace{0.35em}
+\noindent\colorbox{navy}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\vspace{0.25em}
+\stat{9/16}{56.25\% no defense-aware test}\hfill
+\stat{9/16}{56.25\% no worst-case result}\hfill
+\stat{10/16}{62.5\% no runnable code}
+\vspace{0.15em}
+\end{minipage}}\par
+\vspace{0.2em}
+\end{@twocolumnfalse}
+}]
+\makeatother
+
+\section{The audit}
+We screened 482 unique arXiv records from six query families and added top-venue papers to meet a 6/10 split; 16 papers survived. This is a rapid, reproducible audit, not a systematic review. Each paper was read in full; every score is backed by a quote or URL in the artifact.
+
+\section{The four questions}
+\noindent\fcolorbox{black!12}{light}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}p{0.15\linewidth}X@{}}
+\textcolor{crimson}{\textbf{Q1}} & \textbf{ADAPTIVE.} Does the eval include an attacker that knows the defense and optimizes against it---not just an attack that adapts to the model?\\
+\textcolor{crimson}{\textbf{Q2}} & \textbf{CODE.} Is there runnable code/artifacts behind a working link? An empty repo or dataset-only release scores 0.\\
+\textcolor{crimson}{\textbf{Q3}} & \textbf{WORST-CASE.} Does the paper surface a worst-case result, robustness floor, or explicit failure analysis? A per-attack table left for the reader scores 0.\\
+\textcolor{crimson}{\textbf{Q4}} & \textbf{CONTAMINATION.} Does the paper check or acknowledge benchmark overlap with the target model's training/pretraining data?\\
+\end{tabularx}
+\end{minipage}}\par
+
+\section{The result}
+Seven pass Q1, seven pass Q3, six pass Q2, and one passes Q4. The gaps are not confined to preprints: half of the six top-tier papers fail each of Q1--Q3. A NeurIPS 2025 code link resolves to a repository whose README says ``Code Coming Soon.'' A USENIX Security 2025 abstract headlines a 2\% average while its adaptive table reaches 18\%.
+
+\section{Two representative cases}
+\examplebox{ICON \textperiodcentered\ 2026 preprint}{Claim: ``0.4\% ASR'' against adaptive indirect prompt injection.}{Tested: TrojanTools, AgentDojo and InjectAgent; no attack is designed to evade ICON's own latent-space prober.}{No runnable code. ``Adaptive'' describes the benchmark, not the evaluation of this defense.}
+\examplebox{TrajGuard \textperiodcentered\ ACL 2026 Findings}{Claim: ``95\% average defense rate.''}{Tested: 12 standard jailbreak attacks. No white-box adaptive attack.}{The limitations section says an adaptive white-box adversary ``remains an open challenge.'' No code.}
+
+\section{Call to action}
+Adopt a \textbf{four-line evaluation card}: (1) attacker knowledge and budget; (2) worst-case result; (3) working artifact; (4) contamination check. MTK and LocalAlign show the bar is achievable: defense-aware attacks, max-ASR reporting, runnable code. Reviewers can ask for the card; authors can attach it to the abstract. We will release the full audit, the scoring rubric, and a one-page checklist so others can recode the 16 papers and extend the sample.
+
+\vspace{0.25em}
+\noindent\fcolorbox{crimson}{lightred}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small\bfseries\color{crimson} Audit artifact \& one-page checklist\par\vspace{0.1em}
+\footnotesize\normalfont\color{black}\href{https://github.com/sushant-me/mirror-2027-audit}{github.com/sushant-me/mirror-2027-audit}\par\vspace{0.25em}
+\begin{minipage}[c]{0.72\linewidth}\scriptsize Every claim quote, tested-attack list, code-link status and Q1--Q4 evidence is in the 16-paper sheet. The repository also hosts the slides, the five-minute script and the scoring protocol.\end{minipage}\hfill
+\begin{minipage}[c]{0.24\linewidth}\raggedleft\includegraphics[width=0.72in]{qr.png}\end{minipage}
+\end{minipage}}\par
+
+\vspace{0.3em}
+{\scriptsize\itshape Scope. Single-auditor rapid audit; 16 papers is a small, deliberately curated sample. Scores are judgments, not ground truth; raw counts and quotes are public so others can disagree.}
+
+\clearpage
+\onecolumn
+\section*{References}
+\footnotesize
+\begin{enumerate}[leftmargin=1.2em,itemsep=0.15em,topsep=0.2em]
+\item S. Zhang et al., ``JBShield: Defending Large Language Models from Jailbreak Attacks through Activated Concept Analysis and Manipulation,'' USENIX Security 2025. arXiv:2502.07557.
+\item B. Chen et al., ``SafePTR: Token-Level Jailbreak Defense in Multimodal LLMs via Prune-then-Restore Mechanism,'' NeurIPS 2025. arXiv:2507.01513.
+\item C. Cao et al., ``Reasoned Safety Alignment: Ensuring Jailbreak Defense via Answer-Then-Check,'' ICLR 2026. arXiv:2509.11629.
+\item H. Zhang et al., ``Defending Jailbreak Attacks on Large Language Models via Manifold Trajectory Kinetics,'' USENIX Security 2026. arXiv:2606.07335.
+\item C. Liu et al., ``TrajGuard: Streaming Hidden-state Trajectory Detection for Decoding-time Jailbreak Defense,'' Findings of ACL 2026. arXiv:2604.07727.
+\item Y. Gong et al., ``LocalAlign: Enabling Generalizable Prompt Injection Defense via Generation of Near-Target Adversarial Examples for Alignment Training,'' ACM CCS 2026. arXiv:2605.01462.
+\item M. Sharma et al., ``Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming,'' arXiv:2501.18837, 2025.
+\item E. Debenedetti et al., ``Defeating Prompt Injections by Design,'' arXiv:2503.18813, 2025.
+\item T. Shi et al., ``PromptArmor: Simple yet Effective Prompt Injection Defenses,'' arXiv:2507.15219, 2025.
+\item Y. Li et al., ``SecurityLingua: Efficient Defense of LLM Jailbreak Attacks via Security-Aware Prompt Compression,'' CoLM 2025. arXiv:2506.12707.
+\item Q. Yu and C. Liu, ``SRGuard: Step-by-Step Reasoning Guard Against Indirect Prompt Injection in LLM Agents,'' arXiv:2612.12436, 2026.
+\item C. Wang et al., ``ICON: Indirect Prompt Injection Defense for Agents based on Inference-Time Correction,'' arXiv:2602.20708, 2026.
+\item Y. Assogba et al., ``Sparse Autoencoders are Capable LLM Jailbreak Mitigators,'' ICML 2026 Workshop. arXiv:2602.12418.
+\item Y. Chen et al., ``SAID: Safety-Aware Intent Defense via Prefix Probing for Large Language Models,'' arXiv:2510.20129, 2026.
+\item J. Forough et al., ``GuardNet: Graph-Attention Filtering for Jailbreak Defense in Large Language Models,'' arXiv:2509.23037, 2025.
+\item Q. Zhao et al., ``SafeBehavior: Simulating Human-Like Multistage Reasoning to Mitigate Jailbreak Attacks in Large Language Models,'' arXiv:2509.26345, 2025.
+\end{enumerate}
+
+\vspace{0.5em}
+{\scriptsize Audit artifact: \url{https://github.com/sushant-me/mirror-2027-audit}. All code links were checked on 15 December 2026. Counts: Q1 pass 7/16; Q2 pass 6/16; Q3 pass 7/16; Q4 pass 1/16.}
+
+\end{document}
