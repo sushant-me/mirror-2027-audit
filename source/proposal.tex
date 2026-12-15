@@ -13,6 +13,7 @@
 \usepackage{pifont}
 \usepackage{microtype}
 \usepackage{titlesec}
+\usepackage{multicol}
 
 \definecolor{navy}{HTML}{0B1F33}
 \definecolor{ink}{HTML}{14213D}
@@ -121,6 +122,7 @@ Adopt a \textbf{four-line evaluation card}: (1) attacker knowledge and budget; (
 \onecolumn
 \section*{References}
 \footnotesize
+\begin{multicols}{2}
 \begin{enumerate}[leftmargin=1.2em,itemsep=0.15em,topsep=0.2em]
 \item S. Zhang et al., ``JBShield: Defending Large Language Models from Jailbreak Attacks through Activated Concept Analysis and Manipulation,'' USENIX Security 2025. arXiv:2502.07557.
 \item B. Chen et al., ``SafePTR: Token-Level Jailbreak Defense in Multimodal LLMs via Prune-then-Restore Mechanism,'' NeurIPS 2025. arXiv:2507.01513.
@@ -139,6 +141,7 @@ Adopt a \textbf{four-line evaluation card}: (1) attacker knowledge and budget; (
 \item J. Forough et al., ``GuardNet: Graph-Attention Filtering for Jailbreak Defense in Large Language Models,'' arXiv:2509.23037, 2025.
 \item Q. Zhao et al., ``SafeBehavior: Simulating Human-Like Multistage Reasoning to Mitigate Jailbreak Attacks in Large Language Models,'' arXiv:2509.26345, 2025.
 \end{enumerate}
+\end{multicols}
 
 \vspace{0.5em}
 {\scriptsize Audit artifact: \url{https://github.com/sushant-me/mirror-2027-audit}. All code links were checked on 15 December 2026. Counts: Q1 pass 7/16; Q2 pass 6/16; Q3 pass 7/16; Q4 pass 1/16.}
